@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gempump v2.0 - Mobile Navigation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0c0e12;
+            color: #F7F7F7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 375px;
+            margin: 0 auto;
+            background-color: #0c0e12;
+            min-height: 100vh;
+        }
+
+        /* Header - 根据JSON精确数据 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px 0 16px;
+            background-color: #0c0e12;
+            height: 72px;
+            width: 375px;
+        }
+
+        .logo {
+            width: 114.18px;
+            height: 32px;
+            background: linear-gradient(135deg, #00FFA3 0%, #DC1FFF 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: #000;
+        }
+
+        .menu-button {
+            width: 40px;
+            height: 40px;
+            background-color: transparent;
+            border: none;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-button:hover {
+            background-color: #22262f;
+        }
+
+        .menu-button svg {
+            width: 40px;
+            height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation Menu - 根据JSON精确数据 */
+        .nav-menu {
+            background-color: #0c0e12;
+            border-bottom: 1px solid #22262f;
+            padding: 20px 0;
+            width: 375px;
+        }
+
+        .nav-section {
+            margin-bottom: 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            width: 375px;
+            height: 48px;
+        }
+
+        .nav-item:hover {
+            background-color: #22262f;
+        }
+
+        .nav-item-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #F7F7F7;
+        }
+
+        .chevron {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.open .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Chains Section - 根据JSON精确数据 */
+        .chains-content {
+            padding: 0 16px 8px;
+        }
+
+        .chain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .chain-item {
+            background-color: #22262f;
+            border: 1px solid #22262f;
+            border-radius: 6px;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chain-item:hover {
+            background-color: #373A41;
+        }
+
+        .chain-item.active {
+            background-color: #22262f;
+            border-color: #22262f;
+        }
+
+        .chain-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .chain-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #CECFD2;
+            text-align: center;
+        }
+
+        .show-more-btn {
+            width: 100%;
+            background-color: transparent;
+            border: none;
+            color: #94979C;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .show-more-btn:hover {
+            background-color: #22262F;
+        }
+
+        /* Presales Section - 根据JSON精确数据 */
+        .presales-content {
+            padding: 0 16px;
+        }
+
+        .presale-item {
+            padding: 2px 0;
+        }
+
+        .presale-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            background-color: #0c0e12;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .presale-content.active {
+            background-color: #22262f;
+        }
+
+        .presale-content.active .presale-text {
+            color: #ECECED;
+        }
+
+        .presale-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #FFFFFF;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .presale-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #CECFD2;
+        }
+
+        /* Advertise Section - 根据JSON精确数据 */
+        .advertise-section {
+            padding: 12px 0 8px;
+        }
+
+        .advertise-header {
+            padding: 0 20px 4px;
+        }
+
+        .advertise-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #94979C;
+            text-transform: uppercase;
+        }
+
+        .advertise-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 12px 16px 10px;
+        }
+
+        .advertise-btn {
+            width: 100%;
+            background-color: #0c0e12;
+            border: 1px solid #373A41;
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #CECFD2;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0px 1px 2px 0px rgba(255, 255, 255, 0), 
+                        inset 0px -2px 0px 0px rgba(12, 14, 18, 0.05), 
+                        inset 0px 0px 0px 1px rgba(12, 14, 18, 0.18);
+        }
+
+        .advertise-btn:hover {
+            background-color: #22262f;
+        }
+
+        /* Footer - 根据JSON精确数据 */
+        .footer {
+            padding: 24px 0;
+        }
+
+        .footer-section {
+            padding: 0 16px;
+        }
+
+        .footer-item {
+            padding: 2px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 12px;
+            background-color: #0c0e12;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .footer-content:hover {
+            background-color: #22262f;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #FFFFFF;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #CECFD2;
+        }
+
+        .footer-check {
+            width: 16px;
+            height: 16px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+            margin-top: 32px;
+        }
+
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+            background-color: #0c0e12;
+            border: 1px solid #373A41;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            background-color: #22262f;
+        }
+
+        .language-btn {
+            background-color: #0c0e12;
+            border: 1px solid #373A41;
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #94979C;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .language-btn:hover {
+            background-color: #22262f;
+        }
+
+        /* Hidden content */
+        .nav-content {
+            display: none;
+        }
+
+        .nav-content.open {
+            display: block;
+        }
+
+        /* Icons - 根据Figma设计精确实现 */
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 区块链图标样式 */
+        .blockchain-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* 导航图标样式 */
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 社交图标样式 */
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">Gempump</div>
+            <button class="menu-button" id="menuButton">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M26 14L14 26M14 14L26 26" stroke="#CECFD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu" id="navMenu">
+            <!-- Chains Section -->
+            <div class="nav-section">
+                <div class="nav-item open" data-target="chains">
+                    <span class="nav-item-text">Chains</span>
+                    <svg class="chevron" viewBox="0 0 16 16" fill="none">
+                        <path d="M4 6L8 10L12 6" stroke="#CECFD2" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-content open" id="chains">
+                    <div class="chains-content">
+                        <div class="chain-grid">
+                            <div class="chain-item active">
+                                <div class="blockchain-icon" style="background-color: #22262f;">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 6h10M3 10h10" stroke="#CECFD2" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="chain-text">All Chains</div>
+                            </div>
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #FF0420 0%, #0052FF 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">OP</span>
+                                </div>
+                                <div class="chain-text">OP Mainnet</div>
+                            </div>
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #0052FF 0%, #1E0000 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">B</span>
+                                </div>
+                                <div class="chain-text">Base</div>
+                            </div>
+                        </div>
+                        <div class="chain-grid">
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #E84142 0%, #F0B90B 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">A</span>
+                                </div>
+                                <div class="chain-text">Avalanche</div>
+                            </div>
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #F0B90B 0%, #0BA5EC 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">B</span>
+                                </div>
+                                <div class="chain-text">BSC</div>
+                            </div>
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #FC070C 0%, #000000 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">T</span>
+                                </div>
+                                <div class="chain-text">TRON(TRX)</div>
+                            </div>
+                        </div>
+                        <div class="chain-grid">
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #FF0420 0%, #0052FF 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">OP</span>
+                                </div>
+                                <div class="chain-text">OP Mainnet</div>
+                            </div>
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #0052FF 0%, #1E0000 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">B</span>
+                                </div>
+                                <div class="chain-text">Base</div>
+                            </div>
+                            <div class="chain-item">
+                                <div class="blockchain-icon" style="background: linear-gradient(135deg, #00FFA3 0%, #DC1FFF 100%);">
+                                    <span style="color: white; font-size: 8px; font-weight: bold;">S</span>
+                                </div>
+                                <div class="chain-text">Solana</div>
+                            </div>
+                        </div>
+                        <button class="show-more-btn">
+                            Show more
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M4 6L8 10L12 6" stroke="#94979C" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Presales Section -->
+            <div class="nav-section">
+                <div class="nav-item" data-target="presales">
+                    <span class="nav-item-text">Presales</span>
+                    <svg class="chevron" viewBox="0 0 16 16" fill="none">
+                        <path d="M4 6L8 10L12 6" stroke="#CECFD2" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-content" id="presales">
+                    <div class="presales-content">
+                        <div class="presale-item">
+                            <div class="presale-content active">
+                                <div class="nav-icon">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M3 6h14M3 10h14M3 14h14" stroke="#CECFD2" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="presale-text">Today</div>
+                            </div>
+                        </div>
+                        <div class="presale-item">
+                            <div class="presale-content">
+                                <div class="nav-icon">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 2L12.5 7.5L18 8L14 12L15 18L10 15L5 18L6 12L2 8L7.5 7.5L10 2Z" stroke="#CECFD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="presale-text">Upcoming</div>
+                            </div>
+                        </div>
+                        <div class="presale-item">
+                            <div class="presale-content">
+                                <div class="nav-icon">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 6v4l3 3M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="#CECFD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="presale-text">End</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="nav-section">
+                <div class="nav-item" data-target="features">
+                    <span class="nav-item-text">Features</span>
+                    <svg class="chevron" viewBox="0 0 16 16" fill="none">
+                        <path d="M4 6L8 10L12 6" stroke="#CECFD2" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-content" id="features">
+                    <!-- Features content would go here -->
+                </div>
+            </div>
+
+            <!-- Docs Section -->
+            <div class="nav-section">
+                <div class="nav-item" data-target="docs">
+                    <span class="nav-item-text">Docs</span>
+                    <svg class="chevron" viewBox="0 0 16 16" fill="none">
+                        <path d="M4 6L8 10L12 6" stroke="#CECFD2" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="nav-content" id="docs">
+                    <!-- Docs content would go here -->
+                </div>
+            </div>
+
+            <!-- Advertise Section -->
+            <div class="advertise-section">
+                <div class="advertise-header">
+                    <div class="advertise-title">Advertise</div>
+                </div>
+                <div class="advertise-buttons">
+                    <button class="advertise-btn">+ Add Token</button>
+                    <button class="advertise-btn">🌈 Promotion Plan</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-section">
+                <div class="footer-item">
+                    <div class="footer-content">
+                        <div class="footer-left">
+                            <div class="social-icon" style="background-color: #000000;">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M12.6 2.5c-1.2 0-2.2 1-2.2 2.2v1.1H8.5c-.3 0-.5.2-.5.5v1.7c0 .3.2.5.5.5h1.9v3.3c0 .3.2.5.5.5h1.7c.3 0 .5-.2.5-.5V8.5h1.9c.3 0 .5-.2.5-.5V6.3c0-.3-.2-.5-.5-.5h-1.9V4.7c0-.3-.2-.5-.5-.5h-1.7z" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="footer-text">Listing X</div>
+                        </div>
+                        <div class="footer-check">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2 6l2.5 2.5L10 3" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-item">
+                    <div class="footer-content">
+                        <div class="footer-left">
+                            <div class="social-icon" style="background: linear-gradient(135deg, #37BBFE 0%, #007DBB 100%);">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z" fill="#FFFFFF"/>
+                                    <circle cx="8" cy="8" r="2" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="footer-text">Announcement</div>
+                        </div>
+                        <div class="footer-check">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2 6l2.5 2.5L10 3" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-item">
+                    <div class="footer-content">
+                        <div class="footer-left">
+                            <div class="social-icon" style="background: linear-gradient(135deg, #37BBFE 0%, #007DBB 100%);">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z" fill="#FFFFFF"/>
+                                    <circle cx="8" cy="8" r="2" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="footer-text">Express Listing</div>
+                        </div>
+                        <div class="footer-check">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M2 6l2.5 2.5L10 3" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-item">
+                    <div class="footer-content">
+                        <div class="footer-left">
+                            <div class="social-icon" style="background: linear-gradient(135deg, #37BBFE 0%, #007DBB 100%);">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z" fill="#FFFFFF"/>
+                                    <circle cx="8" cy="8" r="2" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="footer-text">Turkish</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-controls">
+                <button class="theme-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 12a5 5 0 1 1-5-5c.83 0 1.58.21 2.25.58L15 8.5l1.75 1.75c.67-.37 1.42-.58 2.25-.58zM8 2v2M8 16v2M2 8h2M16 8h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#CECFD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="language-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2v2M10 16v2M2 8h2M16 8h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="#CECFD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    English
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M4 6L8 10L12 6" stroke="#94979C" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuButton = document.getElementById('menuButton');
+        const navMenu = document.getElementById('navMenu');
+        let isMenuOpen = false;
+
+        menuButton.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            menuButton.classList.toggle('open', isMenuOpen);
+            navMenu.style.display = isMenuOpen ? 'block' : 'none';
+        });
+
+        // Navigation dropdowns
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                const content = document.getElementById(target);
+                
+                if (content) {
+                    const isOpen = content.classList.contains('open');
+                    
+                    // Close all other sections
+                    document.querySelectorAll('.nav-content').forEach(section => {
+                        section.classList.remove('open');
+                    });
+                    
+                    document.querySelectorAll('.nav-item').forEach(navItem => {
+                        navItem.classList.remove('open');
+                    });
+                    
+                    // Toggle current section
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        item.classList.add('open');
+                    }
+                }
+            });
+        });
+
+        // Chain selection
+        const chainItems = document.querySelectorAll('.chain-item');
+        
+        chainItems.forEach(item => {
+            item.addEventListener('click', () => {
+                chainItems.forEach(chain => chain.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        // Presale selection
+        const presaleItems = document.querySelectorAll('.presale-content');
+        
+        presaleItems.forEach(item => {
+            item.addEventListener('click', () => {
+                presaleItems.forEach(presale => presale.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
